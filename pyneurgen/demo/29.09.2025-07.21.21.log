@@ -1,0 +1,1083 @@
+2025-09-29 07:21:20,468 started run
+2025-09-29 07:21:21,177 Finished generation: 0 Max generations: 30
+2025-09-29 07:21:21,177 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,177 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,180 Finished generation: 1 Max generations: 30
+2025-09-29 07:21:21,180 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,180 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,184 Finished generation: 2 Max generations: 30
+2025-09-29 07:21:21,184 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,184 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,188 Finished generation: 3 Max generations: 30
+2025-09-29 07:21:21,188 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,188 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,192 Finished generation: 4 Max generations: 30
+2025-09-29 07:21:21,192 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,192 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,195 Finished generation: 5 Max generations: 30
+2025-09-29 07:21:21,195 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,195 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,198 Finished generation: 6 Max generations: 30
+2025-09-29 07:21:21,198 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,198 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,201 Finished generation: 7 Max generations: 30
+2025-09-29 07:21:21,201 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,201 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,204 Finished generation: 8 Max generations: 30
+2025-09-29 07:21:21,204 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,204 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,207 Finished generation: 9 Max generations: 30
+2025-09-29 07:21:21,207 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,207 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,209 Finished generation: 10 Max generations: 30
+2025-09-29 07:21:21,209 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,209 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,212 Finished generation: 11 Max generations: 30
+2025-09-29 07:21:21,212 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,212 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,215 Finished generation: 12 Max generations: 30
+2025-09-29 07:21:21,215 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,215 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,218 Finished generation: 13 Max generations: 30
+2025-09-29 07:21:21,218 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,218 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,221 Finished generation: 14 Max generations: 30
+2025-09-29 07:21:21,221 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,221 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,223 Finished generation: 15 Max generations: 30
+2025-09-29 07:21:21,223 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,223 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,226 Finished generation: 16 Max generations: 30
+2025-09-29 07:21:21,226 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,226 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,229 Finished generation: 17 Max generations: 30
+2025-09-29 07:21:21,229 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,229 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,232 Finished generation: 18 Max generations: 30
+2025-09-29 07:21:21,232 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,232 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,234 Finished generation: 19 Max generations: 30
+2025-09-29 07:21:21,234 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,234 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,237 Finished generation: 20 Max generations: 30
+2025-09-29 07:21:21,237 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,237 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,240 Finished generation: 21 Max generations: 30
+2025-09-29 07:21:21,240 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,240 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,242 Finished generation: 22 Max generations: 30
+2025-09-29 07:21:21,242 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,242 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,245 Finished generation: 23 Max generations: 30
+2025-09-29 07:21:21,245 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,245 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,248 Finished generation: 24 Max generations: 30
+2025-09-29 07:21:21,248 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,248 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,251 Finished generation: 25 Max generations: 30
+2025-09-29 07:21:21,251 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,251 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,253 Finished generation: 26 Max generations: 30
+2025-09-29 07:21:21,253 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,253 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,256 Finished generation: 27 Max generations: 30
+2025-09-29 07:21:21,256 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,256 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,259 Finished generation: 28 Max generations: 30
+2025-09-29 07:21:21,259 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,259 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,261 Finished generation: 29 Max generations: 30
+2025-09-29 07:21:21,262 best_value: 100.0 median: 100.0 mean: 100.0
+2025-09-29 07:21:21,262 import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+n_samples = 250
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train[0:n_samples,:]; y_train = y_train[0:n_samples]
+x_test = x_test[0:n_samples,:]; y_test = y_test[0:n_samples]
+input_shape = (28, 28, 1); num_classes = 10
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+model = keras.Sequential(
+    [
+        keras.Input(shape=input_shape),
+        layers.Conv2D(32,kernel_size=(4,4),activation="elu"),layers.Dense(32,activation="selu"),
+        layers.Flatten(),
+        layers.Dropout(0.5),
+        layers.Dense(num_classes, activation="softmax"),
+    ]
+)
+batch_size = 64
+epochs = 5
+model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
+model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_split=0.05, verbose=0)
+score = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", score[0])
+print("Test accuracy:", score[1])
+fitness = 1.0-score[1]
+self.set_bnf_variable('<fitness>', fitness)
+2025-09-29 07:21:21,264 stopping processing due to max generation
+2025-09-29 07:21:21,264 completed run: generations: 30, best member:0 fitness: 100.0
